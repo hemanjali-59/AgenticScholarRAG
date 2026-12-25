@@ -1,0 +1,43 @@
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Local data and databases
+data/
+*.sqlite3
+*.db
+
+# Model files and cache
+models/
+.cache/
+
+# Logs
+*.log
+logs/
+
+# Frontend
+node_modules/
+dist/
+
+# Operating system files
+.DS_Store
+Thumbs.db
