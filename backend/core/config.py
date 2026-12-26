@@ -1,7 +1,7 @@
 
 from functools import lru_cache
 from pathlib import Path
-
+from typing import Literal
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -38,6 +38,59 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore"
+    )
+
+    # Document ingestion settings
+    max_file_size_mb: int = Field(default=50, gt=0)
+
+    max_pdf_pages: int = Field(default=500, gt=0)
+
+    allowed_file_extensions: list[str] = Field(
+        default_factory=lambda: [".pdf"]
+    )
+
+    pdf_extraction_strategy: Literal[
+        "original",
+        "sorted",
+        "blocks",
+    ] = "original"
+
+    # Text preprocessing settings
+    normalize_unicode: bool = True
+    repair_hyphenation: bool = True
+    normalize_whitespace: bool = True
+    remove_repeated_headers_footers: bool = False
+    header_footer_lines: int = Field(default=2, gt=0)
+    header_footer_threshold: float = Field(
+        default=0.6,
+        gt=0,
+        le=1,
+    )
+
+    # Embedding tokenizer configuration
+    embedding_model_name: str = "BAAI/bge-small-en-v1.5"
+
+    embedding_max_tokens: int = Field(
+        default=512,
+        gt=0,
+    )
+
+    tokenizer_local_files_only: bool = False
+
+    # Chunking configuration
+    chunk_target_tokens: int = Field(
+        default=384,
+        gt=0,
+    )
+
+    chunk_max_tokens: int = Field(
+        default=448,
+        gt=0,
+    )
+
+    chunk_overlap_tokens: int = Field(
+        default=64,
+        ge=0,
     )
 
 
