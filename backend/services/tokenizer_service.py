@@ -73,6 +73,7 @@ class TokenizerService:
         tokenizer_path = hf_hub_download(
             repo_id=self.model_name,
             filename="tokenizer.json",
+            revision=settings.embedding_model_revision,
             local_files_only=self.local_files_only,
         )
 

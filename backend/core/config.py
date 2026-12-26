@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     app_env: str = "development"
 
     # Qdrant settings
-    qdrant_url: str = "http://localhost:6333"
+    qdrant_url: str = "http://127.0.0.1:6333"
     qdrant_collection: str = "scholar_documents"
     qdrant_timeout: int = Field(default=30, gt=0)
 
@@ -67,11 +67,45 @@ class Settings(BaseSettings):
         le=1,
     )
 
-    # Embedding tokenizer configuration
+    # Embedding model configuration
     embedding_model_name: str = "BAAI/bge-small-en-v1.5"
+
+    embedding_model_revision: str = (
+        "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    )
 
     embedding_max_tokens: int = Field(
         default=512,
+        gt=0,
+    )
+
+    embedding_dimensions: int = Field(
+        default=384,
+        gt=0,
+    )
+
+    embedding_device: str = "cpu"
+
+    embedding_batch_size: int = Field(
+        default=1,
+        gt=0,
+    )
+
+    embedding_local_files_only: bool = False
+
+    embedding_use_query_instruction: bool = True
+
+    embedding_query_instruction: str = (
+        "Represent this sentence for searching relevant passages: "
+    )
+
+    embedding_norm_tolerance: float = Field(
+        default=1e-5,
+        gt=0,
+    )
+
+    embedding_torch_threads: int = Field(
+        default=4,
         gt=0,
     )
 
@@ -92,6 +126,76 @@ class Settings(BaseSettings):
         default=64,
         ge=0,
     )
+
+    # Qdrant collection configuration
+
+    qdrant_distance: str = "Cosine"
+
+    qdrant_hnsw_m: int = Field(
+        default=16,
+        gt=0,
+    )
+
+    qdrant_hnsw_ef_construct: int = Field(
+        default=100,
+        gt=0,
+    )
+
+    qdrant_shard_number: int = Field(
+        default=1,
+        gt=0,
+    )
+
+    qdrant_replication_factor: int = Field(
+        default=1,
+        gt=0,
+    )
+
+    qdrant_on_disk_vectors: bool = False
+
+    qdrant_on_disk_payload: bool = True
+
+    qdrant_collection_schema_version: str = "1.0.0"
+
+    # Vector indexing configuration
+
+    indexing_batch_size: int = Field(
+        default=32,
+        gt=0,
+    )
+
+    indexing_payload_schema_version: str = "1.0.0"
+
+    indexing_verify_writes: bool = True
+
+    # Document registry configuration
+
+    registry_db_path: str = "data/registry/documents.sqlite3"
+
+    registry_busy_timeout_ms: int = Field(
+        default=5000,
+        gt=0,
+    )
+
+    registry_journal_mode: str = "WAL"
+
+    registry_synchronous: str = "FULL"
+
+    registry_schema_version: int = Field(
+        default=1,
+        gt=0,
+    )
+    # Processing algorithm versions
+
+    pdf_parser_version: str = "1.0.0"
+
+    preprocessing_version: str = "1.0.0"
+
+    section_detection_version: str = "1.0.0"
+
+    text_segmentation_version: str = "1.0.0"
+
+    embedding_pipeline_version: str = "1.0.0"
 
 
 @lru_cache(maxsize=1)
