@@ -90,3 +90,38 @@ def list_models() -> dict:
         "available_models": models,
         "total_models": len(models),
     }
+
+
+from fastapi.middleware.cors import CORSMiddleware
+
+from backend.api.routes.documents import (
+    router as documents_router,
+)
+
+from backend.api.routes.search import (
+    router as search_router,
+)
+
+from backend.api.routes.chat import (
+    router as chat_router,
+)
+
+from backend.api.routes.stats import (
+    router as stats_router,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
+
+app.include_router(documents_router)
+app.include_router(search_router)
+app.include_router(chat_router)
+app.include_router(stats_router)
