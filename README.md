@@ -107,3 +107,79 @@ Under active development.
 The backend foundation is implemented.
 Document ingestion, retrieval, agent orchestration
 and frontend development are upcoming.
+
+
+
+## Intelligent PDF Ingestion
+
+ScholarRAG implements a local, structure-aware
+academic document ingestion pipeline.
+
+### Capabilities
+
+- PDF validation and configurable resource limits
+- SHA-256 document fingerprinting
+- Page-aware PyMuPDF text extraction
+- Configurable PDF reading-order strategies
+- Unicode and whitespace normalization
+- Conservative academic hyphenation repair
+- Hierarchical section detection
+- Academic sentence and bibliography segmentation
+- Model-aware WordPiece token counting
+- Token-budget-aware chunk construction
+- Adaptive sentence overlap
+- Deterministic UUIDv5 chunk identifiers
+- Page-level citation metadata
+- Per-page content integrity validation
+- Structured ingestion metrics and warnings
+- Configurable chunk quality evaluation
+
+### Python Usage
+
+```python
+from backend.ingestion.pipeline import (
+    DocumentIngestionPipeline,
+)
+
+pipeline = DocumentIngestionPipeline()
+
+result = pipeline.ingest("path/to/paper.pdf")
+
+print(result.metadata)
+print(result.total_chunks)
+print(result.metrics.model_dump_json(indent=2))
+```
+
+### Chunk Quality Evaluation
+
+```bash
+python -m evaluation.run_chunk_evaluation --pdf path/to/paper.pdf
+```
+
+### Benchmark Results
+
+On a six-page academic research paper:
+
+| Metric | Result |
+|---|---:|
+| Final chunks | 39 |
+| Word preservation | 100% |
+| Page coverage | 100% |
+| Oversized chunks | 0 |
+| Token redundancy | 0.2243% |
+| End-to-end ingestion | 542 ms |
+
+These results describe structural ingestion quality
+on a single sample document, not retrieval accuracy.
+
+See [Ingestion Benchmark](docs/ingestion-benchmark.md)
+for configuration comparisons and limitations.
+
+### Current Scope
+
+PDF ingestion is implemented independently of the
+LLM and vector database.
+
+Dense embedding generation, Qdrant indexing,
+hybrid retrieval, reranking, and agentic reasoning
+are subsequent development phases.
